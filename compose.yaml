@@ -1,0 +1,27 @@
+name: barotrauma
+
+services:
+  barotrauma:
+    build: .
+    platform: linux/amd64
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 60s
+    stdin_open: true
+    tty: true
+    environment:
+      AUTO_UPDATE: "${AUTO_UPDATE:-1}"
+      STEAM_VALIDATE: "${STEAM_VALIDATE:-0}"
+    ports:
+      - "27015:27015/udp"
+      - "27016:27016/udp"
+    volumes:
+      - barotrauma-data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  barotrauma-data:

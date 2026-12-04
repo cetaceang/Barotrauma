@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<serversettings
+    servername="Barotrauma Docker"
+    port="27015"
+    queryport="27016"
+    ispublic="false"
+    maxplayers="10"
+    password=""
+    enableupnp="false" />
